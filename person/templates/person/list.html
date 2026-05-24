@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách người dùng</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #f3f4f6; min-height: 100vh; display: flex; justify-content: center; padding-top: 40px; }
+        .container { background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 100%; max-width: 700px; }
+        h1 { font-size: 1.5rem; margin-bottom: 24px; text-align: center; color: #111827; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid #e5e7eb; }
+        th { font-weight: 600; color: #6b7280; font-size: 0.875rem; text-transform: uppercase; }
+        .add-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: #6366f1; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
+        .add-link:hover { background: #4f46e5; }
+        .empty { text-align: center; color: #9ca3af; padding: 40px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Danh sách thông tin cá nhân</h1>
+        <a class="add-link" href="{% url 'person_add' %}">+ Thêm người mới</a>
+        {% if persons %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Họ</th>
+                    <th>Tên</th>
+                    <th>Email</th>
+                    <th>SĐT</th>
+                    <th>Ngày sinh</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in persons %}
+                <tr>
+                    <td>{{ p.last_name }}</td>
+                    <td>{{ p.first_name }}</td>
+                    <td>{{ p.email }}</td>
+                    <td>{{ p.phone }}</td>
+                    <td>{{ p.date_of_birth|date:"d/m/Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty">Chưa có dữ liệu. Hãy thêm người mới.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
